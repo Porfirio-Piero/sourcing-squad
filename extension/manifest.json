@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "SourcingSquad",
+  "version": "0.1.0",
+  "description": "Automate Alibaba supplier sourcing - extract, message, compare",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "https://*.alibaba.com/*"
+  ],
+  "host_permissions": [
+    "https://*.alibaba.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.alibaba.com/product-detail/*",
+        "https://*.alibaba.com/trade/search*",
+        "https://www.alibaba.com/product-detail/*"
+      ],
+      "js": ["content.js"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
